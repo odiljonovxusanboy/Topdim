@@ -1,32 +1,47 @@
-import { useState } from 'react'
-import Header from './components/Header'
-import Hero from './components/Hero'
-import Categories from './components/Categories'
-import AdList from './components/AdList'
-import AdModal from './components/AdModal'
-import Footer from './components/Footer'
+import { createContext, useEffect } from 'react'
+import { Routes, Route, useLocation } from 'react-router-dom'
+import useStored from './useStored'
 import { ads as startAds } from './data'
+import Header from './components/Header'
+import Footer from './components/Footer'
+import Home from './pages/Home'
+import Ads from './pages/Ads'
+import AdDetail from './pages/AdDetail'
+import AddAd from './pages/AddAd'
+import Saved from './pages/Saved'
+import { CategoriesPage, About, Help, NotFound } from './pages/Info'
+
+export const Store = createContext()
 
 export default function App() {
-  const [ads, setAds] = useState(startAds)
-  const [category, setCategory] = useState('')
-  const [status, setStatus] = useState('')
-  const [modal, setModal] = useState(null) // {type:'add'|'info', ...}
+  const [mine, setMine] = useStored('topdim-ads', [])
+  const [saved, setSaved] = useStored('topdim-saved', [])
+  const { pathname } = useLocation()
+  useEffect(() => window.scrollTo(0, 0), [pathname])
 
-  const visible = ads.filter(a => (!category || a.category === category) && (!status || a.status === status))
-  const openAdd = (s = 'lost') => setModal({ type: 'add', status: s })
-  const reset = () => { setCategory(''); setStatus('') }
-
+  const store = {
+    ads: [...mine, ...startAds], saved,
+    addAd: ad => setMine([ad, ...mine]),
+    removeAd: id => setMine(mine.filter(a => a.id !== id)),
+    toggle: id => setSaved(saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id]),
+  }
   return (
-    <>
-      <Header onAdd={openAdd} onReset={reset} />
-      <Hero onAdd={openAdd} />
-      <Categories active={category} onSelect={c => setCategory(c === category ? '' : c)} />
-      <AdList ads={visible} status={status} onStatus={setStatus} onReset={reset}
-        onOpen={ad => setModal({ type: 'info', ad })} />
+    <Store.Provider value={store}>
+      <Header />
+      <div className="page">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/elonlar" element={<Ads />} />
+          <Route path="/elon/:id" element={<AdDetail />} />
+          <Route path="/joylash" element={<AddAd />} />
+          <Route path="/kategoriya" element={<CategoriesPage />} />
+          <Route path="/saqlangan" element={<Saved />} />
+          <Route path="/biz-haqimizda" element={<About />} />
+          <Route path="/yordam" element={<Help />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </div>
       <Footer />
-      {modal && <AdModal modal={modal} onClose={() => setModal(null)}
-        onSave={ad => { setAds([ad, ...ads]); reset(); setModal(null) }} />}
-    </>
+    </Store.Provider>
   )
 }

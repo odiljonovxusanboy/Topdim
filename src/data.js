@@ -12,4 +12,6 @@ export const ads = [
   { id: 2, title: 'Qora hamyon topildi', place: 'Chilonzor', time: 'Bugun, 13:45', status: 'found', category: 'Hamyon', image: '/images/hamyon.jpg' },
   { id: 3, title: 'Kalitlar topildi', place: 'Samarqand', time: 'Bugun, 12:30', status: 'found', category: 'Kalit', image: '/images/kalit.jpg' },
   { id: 4, title: 'Ko‘k sumkam yo‘qoldi', place: 'Beshyog‘och', time: 'Bugun, 11:15', status: 'lost', category: 'Sumka', image: '/images/sumka.jpg' },
+  { id: 5, title: 'Pasport topildi', place: 'Yunusobod', time: 'Kecha, 18:05', status: 'found', category: 'Hujjat' },
+  { id: 6, title: 'Ko‘zoynagim yo‘qoldi', place: 'Buxoro', time: 'Kecha, 16:40', status: 'lost', category: 'Ko‘zoynak' },
 ]
