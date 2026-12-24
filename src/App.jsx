@@ -17,7 +17,7 @@ export default function App() {
   const [mine, setMine] = useStored('topdim-ads', [])
   const [saved, setSaved] = useStored('topdim-saved', [])
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
 
   const store = {
     ads: [...mine, ...startAds], saved,
